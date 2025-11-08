@@ -1,26 +1,16 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <div>
+    <select v-model="os">
+      <option>Windows</option>
+      <option>Mac</option>
+    </select>
+    <button @click="run">Run</button>
+  </div>
 </template>
 
-<script>
-import HelloWorld from './components/HelloWorld.vue'
-
-export default {
-  name: 'App',
-  components: {
-    HelloWorld
-  }
-}
+<script setup lang="ts">
+import { ref } from 'vue'
+import { clientApp } from '@/patterns/factory'
+const os = ref<'Windows'|'Mac'>('Windows')
+function run(){ clientApp(os.value) } // 브라우저 콘솔에서 로그 확인
 </script>
-
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
-}
-</style>
